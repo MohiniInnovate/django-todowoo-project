@@ -1,0 +1,31 @@
+{% extends 'todo/base.html'%}
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5" style="color: green;">
+        <h4>Completed TODOs</h4>
+    </div>
+</div>
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <ul class="list-group">
+            {% for todo in todos %}
+            <a href="{% url 'viewtodo' todo.id %}">
+                <li class="list-group-item list-group-item-success">
+                    {% if todo.important %}<b>{% endif %}
+                        {{ todo.title }}
+                        {% if todo.important %}</b>{% endif %}
+                    {% if todo.memo %}
+                    -- 
+                    <br>
+                    {{ todo.memo|truncatechars:30 }}
+                    {% endif %}
+                    <br>
+                    {{ todo.datecompleted }}
+                </li>
+            </a>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+
+{% endblock %}

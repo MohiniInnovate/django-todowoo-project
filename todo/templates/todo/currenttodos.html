@@ -1,0 +1,34 @@
+{% extends 'todo/base.html'%}
+{% block content %}
+<div class=" row justify-content-center mt-5">
+    <div class="col-md-5" style="color: blue;">
+        <h4>Current TODOs</h4>
+        <br>
+        {% if todos %}
+        <ul class="list-group">
+            {% for todo in todos %}
+            <a href="{% url 'viewtodo' todo.id %}">
+                <li class="list-group-item list-group-item-primary">
+                    {% if todo.important %}<b>{% endif %}
+                        {{ todo.title }}
+                        {% if todo.important %}</b>{% endif %}
+                    {% if todo.memo %}
+
+                    --
+                    <br>
+                    {{ todo.memo|truncatechars:30 }}
+                    {% endif %}
+                </li>
+            </a>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="text-center" style="color: brown;">
+            <h2>Looks like you don't have any todos! Nice work.</h2>
+            <br>
+            <a role="button" class="btn btn-primary" href="{% url 'createtodos' %}">New Todo</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
